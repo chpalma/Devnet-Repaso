@@ -1,0 +1,7 @@
+psycopg2-binary==2.9.10
+SQLAlchemy==2.0.43
+typing_extensions==4.15.0
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary

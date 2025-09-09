@@ -1,31 +1,27 @@
-#Generaremos el codigo que dictara la forma de los datos
-#que la API va a enviar y a recibir.
-
+# /Users/chpalma/Desktop/Devnet/DEVNET-REPASO/app/schemas.py
 from pydantic import BaseModel
-from typing import Optional
 
-#Esquema base...
-#Contiene los campos mas comunes que se usan para crear como para leer datos.
+# Esquema base para un Topic
+# Define los atributos comunes que un Topic tendrá
 class TopicBase(BaseModel):
-    name: str
+    name: str # El nombre del topic es una cadena de texto
 
-#Esquema para la creacion (POST)...
-#Hereda de TopicBase. Se usara cuando un usuario envie datos para crear un nuevo topic.
+# Esquema para crear un nuevo Topic
+# Hereda de TopicBase, no añade atributos adicionales por ahora
 class TopicCreate(TopicBase):
-    pass # No necesitamos campos adicionales por ahora
+    pass
 
-#Esquema para la Actualizacion (PATCH)...
-#Todos los campos son adicionales, para permitir actualizaciones parciales
-class TopicUpdate(BaseModel):
-    name: Optional[str] = None
-    
-#Esquema para lectura (GET)...
-#Este es el modelo que se devolvera al cliente.
-#Incliye campos que la base de datos genera, como el id.
+# Esquema para actualizar un Topic
+# Hereda de TopicBase, no añade atributos adicionales por ahora
+class TopicUpdate(TopicBase):
+    pass
+
+# Esquema para un Topic tal como se leerá de la base de datos
+# Incluye el 'id' que es generado por la DB
 class Topic(TopicBase):
-    id: int
+    id: int # El ID del topic es un entero
 
-    #Configuracion para que Pydantic funcione con modelos ORM(SQLAlchemy)
+    # Configuración de Pydantic para trabajar con modelos ORM de SQLAlchemy
     class Config:
-        orm_mode = True
-
+        from_attributes = True # Permite que Pydantic lea los datos directamente de un objeto ORM
+        # Nota: En versiones anteriores de Pydantic (v1.x), esto era orm_mode = True

@@ -3,8 +3,7 @@ from sqlalchemy.orm import Session # Importa Session para la inyección de depen
 from typing import List, Optional # Tipos para pistas de tipo (type hints)
 
 from . import crud, models, schemas #Importa tus modulos crud, models y schemas.
-from .database import Sessionlocal, engine, get_db # Importa SessionLocal, engine y get_db desde database.py
-
+from .database import SessionLocal, engine, get_db # Importa SessionLocal, engine y get_db desde database.py # <--- CORREGIDO
 
 #Crea las tablas en la base de datos si no existen.
 #Esto es útil para el primer arranque, en producción se usarían migraciones más robustas (ej. Alembic)

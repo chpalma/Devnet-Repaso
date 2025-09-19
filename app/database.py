@@ -2,9 +2,11 @@
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
+import os 
 
 # Usamos 'db' como el nombre del host porque así se llamará el servicio de la base de datos en Docker Compose.
-DATABASE_URL = "postgresql://chpalma:cisco@db:5432/chpalma_db"
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://chpalma:cisco@localhost:5432/chpalma_db")
+print(f"DEBUG: DATABASE_URL being used: {DATABASE_URL}")
 
 engine = create_engine(DATABASE_URL)
 

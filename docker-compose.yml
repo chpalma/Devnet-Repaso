@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:latest
+    container_name: devnet_postgres_db_compose
+    environment:
+      POSTGRES_DB: chpalma_db
+      POSTGRES_USER: chpalma
+      POSTGRES_PASSWORD: cisco
+    ports:
+      - "5432:5432"
+    volumes:
+      - devnet_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chpalma -d chpalma_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  
+  api:
+    build: ./app # Le dice a Docker Compose que construya la imagen desde el directorio 'app'
+    container_name: devnet_fastapi_app_compose
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://chpalma:cisco@db:5432/chpalma_db # ¡IMPORTANTE! 'db' es el nombre del servicio de la DB
+    depends_on:
+      db:
+        condition: service_healthy # Espera a que la db este saludable.
+    volumes:
+      - ./app:/app # Monta el código local para desarrollo fácil 
+
+
+volumes:
+  devnet_postgres_data:
